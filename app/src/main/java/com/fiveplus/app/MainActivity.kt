@@ -112,37 +112,68 @@ class MainActivity : AppCompatActivity() {
     // page that asked for the photo is gone, so the photo is kept here and the page collects it when it starts
     // (SarrifAndroid.pendingPhoto), together with the registration it saved before the camera opened.
     private var cameraUri: Uri? = null
+    private var cameraFile: File? = null
     @Volatile private var pendingPhoto: Uri? = null
-    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+    // Some camera apps say "cancelled" even though they saved the photo, so the photo counts when the file has data.
+    // The photo is made smaller (and turned the right way up) here, so the page never has to load a huge picture.
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { _ ->
         val u = cameraUri
+        val f = cameraFile
         val cb = fileCallback
-        if (cb != null) cb.onReceiveValue(if (ok && u != null) arrayOf(u) else null)
-        else if (ok && u != null) {
-            pendingPhoto = u
-            web?.evaluateJavascript("window.__cameraPhoto && window.__cameraPhoto()", null)
-        }
-        fileCallback = null; cameraUri = null
+        fileCallback = null; cameraUri = null; cameraFile = null
+        Thread {
+            val good = u != null && f != null && shrinkPhoto(f)
+            runOnUiThread {
+                if (cb != null) cb.onReceiveValue(if (good) arrayOf(u!!) else null)
+                else if (good) {
+                    pendingPhoto = u
+                    web?.evaluateJavascript("window.__cameraPhoto && window.__cameraPhoto()", null)
+                }
+            }
+        }.start()
+    }
+    // Makes a camera photo at most 1280 pixels on its longest side, turned the right way up. False when there is no photo.
+    private fun shrinkPhoto(f: File): Boolean {
+        if (!f.exists() || f.length() == 0L) return false
+        return try {
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeFile(f.path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
+            var sample = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1280) sample *= 2
+            var bmp = android.graphics.BitmapFactory.decodeFile(f.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }) ?: return false
+            val m = android.graphics.Matrix()
+            when (android.media.ExifInterface(f.path).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, android.media.ExifInterface.ORIENTATION_NORMAL)) {
+                android.media.ExifInterface.ORIENTATION_ROTATE_90 -> m.postRotate(90f)
+                android.media.ExifInterface.ORIENTATION_ROTATE_180 -> m.postRotate(180f)
+                android.media.ExifInterface.ORIENTATION_ROTATE_270 -> m.postRotate(270f)
+                android.media.ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> m.postScale(-1f, 1f)
+                android.media.ExifInterface.ORIENTATION_FLIP_VERTICAL -> m.postScale(1f, -1f)
+                android.media.ExifInterface.ORIENTATION_TRANSPOSE -> { m.postRotate(90f); m.postScale(-1f, 1f) }
+                android.media.ExifInterface.ORIENTATION_TRANSVERSE -> { m.postRotate(270f); m.postScale(-1f, 1f) }
+            }
+            val longest = maxOf(bmp.width, bmp.height)
+            if (longest > 1280) { val k = 1280f / longest; m.postScale(k, k) }
+            if (!m.isIdentity) { val r = android.graphics.Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, true); if (r !== bmp) bmp.recycle(); bmp = r }
+            java.io.FileOutputStream(f).use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) }
+            bmp.recycle()
+            true
+        } catch (e: Throwable) { f.exists() && f.length() > 0 }
     }
     // The photo as a small JPEG (data: address) for the page; "" when there is none.
     private fun readPendingPhoto(): String {
         val u = pendingPhoto ?: return ""
         pendingPhoto = null
         return try {
-            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            contentResolver.openInputStream(u)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
-            var sample = 1
-            while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1280) sample *= 2
-            val bmp = contentResolver.openInputStream(u)?.use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }) } ?: return ""
-            val out = java.io.ByteArrayOutputStream()
-            bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
-            bmp.recycle()
+            val bytes = contentResolver.openInputStream(u)?.use { it.readBytes() } ?: return ""
             try { contentResolver.delete(u, null, null) } catch (e: Exception) { }
-            "data:image/jpeg;base64," + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)
+            "data:image/jpeg;base64," + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
         } catch (e: Exception) { "" }
     }
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         cameraUri?.let { outState.putString("cameraUri", it.toString()) }
+        cameraFile?.let { outState.putString("cameraFile", it.path) }
     }
     private val pickFiles = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         fileCallback?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r.resultCode, r.data))
@@ -192,6 +223,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         savedInstanceState?.getString("cameraUri")?.let { cameraUri = Uri.parse(it) }
+        savedInstanceState?.getString("cameraFile")?.let { cameraFile = File(it) }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val w = web
@@ -354,13 +386,14 @@ class MainActivity : AppCompatActivity() {
                         val dir = File(cacheDir, "camera").apply { mkdirs() }
                         val f = File(dir, "photo-${System.currentTimeMillis()}.jpg")
                         val u = androidx.core.content.FileProvider.getUriForFile(this@MainActivity, "$packageName.files", f)
-                        cameraUri = u
+                        cameraUri = u; cameraFile = f
                         takePhoto.launch(u)
                     } else pickFiles.launch(params.createIntent())
                     true
-                } catch (e: ActivityNotFoundException) {
-                    fileCallback = null
-                    false
+                } catch (e: Exception) {
+                    // No camera app (or it can't be opened): let the person choose a picture instead.
+                    cameraUri = null; cameraFile = null
+                    try { pickFiles.launch(params.createIntent()); true } catch (e2: Exception) { fileCallback?.onReceiveValue(null); fileCallback = null; false }
                 }
             }
         }
