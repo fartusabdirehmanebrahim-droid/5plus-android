@@ -1,0 +1,17 @@
+# Opens the 5PLUS website once a day so the server and its database never go to sleep for inactivity.
+name: Keep 5PLUS awake
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Open the website
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 https://fiveplus.onrender.com/api/settings || true)
+            echo "Try $i: $code"; [ "$code" = "200" ] && exit 0; sleep 30
+          done
+          echo "::error::5PLUS did not answer. Check Render and Supabase."; exit 1
