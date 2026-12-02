@@ -1639,7 +1639,13 @@
     "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "লুকালে গ্রাহকরা ওয়ালেট কার্ড বা টপ আপ দেখেন না এবং ওয়ালেট থেকে পেমেন্ট করতে পারেন না: তারা নিরাপদ পেমেন্ট বা দোকানে পেমেন্ট দিয়ে দেন। ওয়ালেটে থাকা টাকা সেখানেই থাকে।",
     "Wallet is visible to customers": "ওয়ালেট গ্রাহকদের কাছে দৃশ্যমান",
     "Wallet is hidden from customers": "ওয়ালেট গ্রাহকদের থেকে লুকানো",
-    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "ওয়ালেট থেকে পেমেন্ট উপলব্ধ নয়। নিরাপদ পেমেন্ট বা দোকানে পেমেন্ট বেছে নিন।"
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "ওয়ালেট থেকে পেমেন্ট উপলব্ধ নয়। নিরাপদ পেমেন্ট বা দোকানে পেমেন্ট বেছে নিন।",
+    "How long it rings": "কতক্ষণ বাজবে",
+    "Normal": "সাধারণ",
+    "seconds": "সেকেন্ড",
+    "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "সাধারণ: নতুন অর্ডার ও চ্যাটে ২৫ সেকেন্ড, পেমেন্টে ১০ সেকেন্ড।",
+    "Sound level": "শব্দের মাত্রা",
+    "The phone's own volume also counts: turn it up for a loud alarm.": "ফোনের নিজের ভলিউমও কাজ করে: জোরে অ্যালার্মের জন্য বাড়িয়ে দিন।"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "একটি গ্যালারিতে {0}টি পর্যন্ত ছবি থাকতে পারে।",

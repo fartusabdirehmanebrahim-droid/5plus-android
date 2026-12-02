@@ -388,6 +388,10 @@ const SUUQ = (() => {
   // Staff (admins, super admin, iBedel staff): a two-tone siren nobody else uses.
   const STAFF_TONE = { name: "Staff alert", notes: [88, 81, 88, 81, 88, 81], wave: "sawtooth", step: 0.13, vol: 0.2 };
   const TONE_KEY = "sarrif.ringtone";
+  // How long the alarm rings (seconds, 0 = each alarm's normal length, at most 45) and how loud (0.1 to 1), saved on this phone.
+  const SECS_KEY = "sarrif.ringsecs", VOL_KEY = "sarrif.ringvol";
+  const ringSecs = d => { let v = 0; try { v = Number(localStorage.getItem(SECS_KEY)) || 0; } catch {} return v > 0 ? Math.min(45, v) : d; };
+  const ringVol = () => { let v = 1; try { const x = localStorage.getItem(VOL_KEY); if (x != null && x !== "") v = Math.max(0.1, Math.min(1, Number(x) || 1)); } catch {} return v; };
   const myTone = () => { if (S.user && S.user.role !== "customer") return STAFF_TONE; let i = 0; try { i = Number(localStorage.getItem(TONE_KEY)) || 0; } catch {} return TONES[i] || TONES[0]; };
   const alarm = (() => {
     let ac = null, loop = null, stopT = null, cur = null, cdT = null;
@@ -401,7 +405,7 @@ const SUUQ = (() => {
         if (!n) return;
         const d = k * tn.step, o = ac.createOscillator(), g = ac.createGain();
         o.type = tn.wave; o.frequency.value = NOTE(n); o.connect(g); g.connect(ac.destination);
-        g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(tn.vol, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + tn.step * 0.95);
+        g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, tn.vol * ringVol()), t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + tn.step * 0.95);
         o.start(t + d); o.stop(t + d + tn.step);
       });
       return tn.notes.length * tn.step;
@@ -417,6 +421,7 @@ const SUUQ = (() => {
     function close() { stopSound(); clearInterval(cdT); document.getElementById("ring")?.remove(); cur = null; if (queue.length) show(queue.shift()); }
     function show(a) {
       if (cur) { if (!queue.some(x => x.key === a.key) && cur.key !== a.key) queue.push(a); return; }
+      a = { ...a, secs: ringSecs(a.secs) };
       cur = a; startSound(a.secs);
       const el = document.createElement("div"); el.id = "ring"; el.className = "ring " + (a.tone || ""); el.setAttribute("role", "alertdialog"); el.setAttribute("aria-live", "assertive");
       el.innerHTML = `<div class="ring-card"><div class="ring-top"><span class="ring-bell" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
@@ -434,7 +439,7 @@ const SUUQ = (() => {
         close();
       });
     }
-    return { show, close, stopSound, preview, TONES, TONE_KEY, get ringing() { return !!loop; } };
+    return { show, close, stopSound, preview, TONES, TONE_KEY, SECS_KEY, VOL_KEY, ringSecs, ringVol, get ringing() { return !!loop; } };
   })();
   async function goSellerOrders() {
     S.service = "suuq"; S.drawer = false; st.tab = "sell"; st.sell = "orders"; st.chat = null; st.product = null;

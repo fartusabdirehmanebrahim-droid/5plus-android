@@ -1331,3 +1331,4 @@ img, video, iframe{max-width:100%}
 .hp-img img{width:100%;height:100%;object-fit:cover;display:block}
 .hp-name{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .hp-card b{font-size:13.5px}
+.ring-vol{width:100%;accent-color:var(--green);height:32px}

@@ -1639,7 +1639,13 @@
     "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "عند الإخفاء، لا يرى العملاء بطاقة المحفظة أو الشحن، ولا يمكنهم الدفع من المحفظة: يدفعون بالدفع الآمن أو الدفع للمتجر. يبقى المال الموجود في المحافظ كما هو.",
     "Wallet is visible to customers": "المحفظة ظاهرة للعملاء",
     "Wallet is hidden from customers": "المحفظة مخفية عن العملاء",
-    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "الدفع من المحفظة غير متاح. اختر الدفع الآمن أو الدفع للمتجر."
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "الدفع من المحفظة غير متاح. اختر الدفع الآمن أو الدفع للمتجر.",
+    "How long it rings": "مدة الرنين",
+    "Normal": "عادي",
+    "seconds": "ثانية",
+    "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "عادي: 25 ثانية للطلبات والمحادثات الجديدة، و10 ثوانٍ للمدفوعات.",
+    "Sound level": "مستوى الصوت",
+    "The phone's own volume also counts: turn it up for a loud alarm.": "مستوى صوت الهاتف مهم أيضًا: ارفعه لتنبيه عالٍ."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "يمكن أن يحتوي المعرض على {0} صورة كحد أقصى.",

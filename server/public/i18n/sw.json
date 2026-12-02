@@ -1639,7 +1639,13 @@
     "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Ikifichwa, wateja hawaoni kadi ya pochi wala Ongeza salio, na hawawezi kulipa kutoka pochi: wanalipa kwa Malipo salama au Lipa duka. Pesa iliyo tayari kwenye pochi inabaki.",
     "Wallet is visible to customers": "Pochi inaonekana kwa wateja",
     "Wallet is hidden from customers": "Pochi imefichwa kwa wateja",
-    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Kulipa kutoka pochi hakupatikani. Chagua Malipo salama au Lipa duka."
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Kulipa kutoka pochi hakupatikani. Chagua Malipo salama au Lipa duka.",
+    "How long it rings": "Muda wa kulia",
+    "Normal": "Kawaida",
+    "seconds": "sekunde",
+    "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Kawaida: sekunde 25 kwa oda na mazungumzo mapya, sekunde 10 kwa malipo.",
+    "Sound level": "Kiwango cha sauti",
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Sauti ya simu yenyewe pia inahusika: iongeze kwa kengele kubwa."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Albamu inaweza kuwa na picha hadi {0}.",

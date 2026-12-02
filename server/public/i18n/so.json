@@ -1638,7 +1638,13 @@
     "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Marka la qariyo, macaamiishu ma arkaan kaarka jeebka ama Ku shubo, mana ka bixin karaan jeebka: waxay ku bixiyaan Lacag-bixin ammaan ah ama Ku bixi dukaanka. Lacagta horey jeebka ugu jirtay halkeeda ayay joogaysaa.",
     "Wallet is visible to customers": "Jeebka waa u muuqdaa macaamiisha",
     "Wallet is hidden from customers": "Jeebka waa ka qarsoon yahay macaamiisha",
-    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Ka bixinta jeebka lama heli karo. Dooro Lacag-bixin ammaan ah ama Ku bixi dukaanka."
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Ka bixinta jeebka lama heli karo. Dooro Lacag-bixin ammaan ah ama Ku bixi dukaanka.",
+    "How long it rings": "Inta ay garaacayso",
+    "Normal": "Caadi",
+    "seconds": "ilbiriqsi",
+    "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Caadi: 25 ilbiriqsi dalabyada cusub iyo wada-hadallada, 10 ilbiriqsi lacag-bixinta.",
+    "Sound level": "Heerka codka",
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Codka taleefanka laftiisa ayaa sidoo kale saameeya: kor u qaad si digniintu u dheeraato."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Bandhig sawir wuxuu yeelan karaa ilaa {0} sawir.",

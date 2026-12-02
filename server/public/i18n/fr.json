@@ -1639,7 +1639,13 @@
     "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Masqué, les clients ne voient ni la carte du portefeuille ni Recharger, et ne peuvent pas payer avec le portefeuille : ils paient par Paiement sécurisé ou Payer la boutique. L’argent déjà dans les portefeuilles y reste.",
     "Wallet is visible to customers": "Le portefeuille est visible pour les clients",
     "Wallet is hidden from customers": "Le portefeuille est masqué pour les clients",
-    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Le paiement par portefeuille n’est pas disponible. Choisissez Paiement sécurisé ou Payer la boutique."
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Le paiement par portefeuille n’est pas disponible. Choisissez Paiement sécurisé ou Payer la boutique.",
+    "How long it rings": "Durée de la sonnerie",
+    "Normal": "Normale",
+    "seconds": "secondes",
+    "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Normale : 25 secondes pour les nouvelles commandes et discussions, 10 secondes pour les paiements.",
+    "Sound level": "Niveau sonore",
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Le volume du téléphone compte aussi : montez-le pour une alarme forte."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Une galerie peut contenir jusqu’à {0} photos.",

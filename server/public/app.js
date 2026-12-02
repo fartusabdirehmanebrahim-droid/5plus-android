@@ -1246,14 +1246,23 @@ function vMe() {
     <button class="btn btn-ghost btn-block" id="logout">Log out</button>
     <div class="del-acc"><a href="https://fiveplus.onrender.com/privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>`;
 }
-// Alarm ringtone: 40 to choose from; ▶ plays it. Saved on this phone.
+// Alarm ringtone: 40 to choose from; ▶ plays it. How long it rings and how loud. All saved on this phone.
 function tonePicker() {
-  const A = SUUQ.alarm; let cur = 0; try { cur = Number(localStorage.getItem(A.TONE_KEY)) || 0; } catch {}
+  const A = SUUQ.alarm; let cur = 0, secs = 0; try { cur = Number(localStorage.getItem(A.TONE_KEY)) || 0; secs = Number(localStorage.getItem(A.SECS_KEY)) || 0; } catch {}
+  const vol = Math.round(A.ringVol() * 100);
   return `<div class="leg"><b style="font-family:var(--display)">Alarm ringtone</b><p class="note" style="margin:0">Rings for new orders, requests and chats. Tap ▶ to listen.</p>
-    <div class="tone-list" role="radiogroup" aria-label="Alarm ringtone">${A.TONES.map((t, i) => `<div class="tone-item"><button type="button" role="radio" class="tone-pick" data-tone="${i}" aria-checked="${i === cur}"><span class="num">${i + 1}</span><b data-no-i18n>${esc(t.name)}</b></button><button type="button" class="tone-play" data-toneplay="${i}" aria-label="Play ${esc(t.name)}">▶</button></div>`).join("")}</div></div>`;
+    <div class="tone-list" role="radiogroup" aria-label="Alarm ringtone">${A.TONES.map((t, i) => `<div class="tone-item"><button type="button" role="radio" class="tone-pick" data-tone="${i}" aria-checked="${i === cur}"><span class="num">${i + 1}</span><b data-no-i18n>${esc(t.name)}</b></button><button type="button" class="tone-play" data-toneplay="${i}" aria-label="Play ${esc(t.name)}">▶</button></div>`).join("")}</div>
+    <div class="field"><label>How long it rings</label><div class="veh-pick" role="radiogroup" aria-label="How long it rings">
+      <button type="button" class="veh-chip" role="radio" data-ringsecs="0" aria-checked="${!secs}">Normal</button>${[5, 10, 15, 20, 30, 45].map(n => `<button type="button" class="veh-chip" role="radio" data-ringsecs="${n}" aria-checked="${secs === n}"><span class="num">${n}</span> <span>seconds</span></button>`).join("")}</div>
+      <span class="note">Normal: 25 seconds for new orders and chats, 10 seconds for payments.</span></div>
+    <div class="field"><label for="ring-vol">Sound level <b class="num" id="ring-vol-v">${vol}%</b></label>
+      <input type="range" id="ring-vol" class="ring-vol" min="10" max="100" step="10" value="${vol}" aria-label="Sound level">
+      <span class="note">The phone's own volume also counts: turn it up for a loud alarm.</span></div></div>`;
 }
 document.addEventListener("click", e => {
   const p = e.target.closest && e.target.closest("[data-toneplay]"); if (p) { SUUQ.alarm.preview(+p.dataset.toneplay); return; }
+  const rs = e.target.closest && e.target.closest("[data-ringsecs]");
+  if (rs) { try { localStorage.setItem(SUUQ.alarm.SECS_KEY, rs.dataset.ringsecs); } catch {} document.querySelectorAll("[data-ringsecs]").forEach(b => b.setAttribute("aria-checked", String(b === rs))); return; }
   const t = e.target.closest && e.target.closest("[data-tone]"); if (!t) return;
   try { localStorage.setItem(SUUQ.alarm.TONE_KEY, t.dataset.tone); } catch {}
   document.querySelectorAll("[data-tone]").forEach(b => b.setAttribute("aria-checked", String(b === t)));
@@ -2312,3 +2321,6 @@ function renderSvcDash(fromLoad) {
   if (readRegDraft()) { try { await resumeAfterCamera(); } catch {} }
   if (!S.sheet) render();
 })();
+// Sound level: saved when the slider moves; the chosen ringtone plays once at the new level.
+document.addEventListener("input", e => { if (e.target.id !== "ring-vol") return; const v = e.target.value; const l = document.getElementById("ring-vol-v"); if (l) l.textContent = v + "%"; try { localStorage.setItem(SUUQ.alarm.VOL_KEY, String(v / 100)); } catch {} });
+document.addEventListener("change", e => { if (e.target.id !== "ring-vol") return; let i = 0; try { i = Number(localStorage.getItem(SUUQ.alarm.TONE_KEY)) || 0; } catch {} SUUQ.alarm.preview(i); });
