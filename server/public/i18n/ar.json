@@ -1645,7 +1645,18 @@
     "seconds": "ثانية",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "عادي: 25 ثانية للطلبات والمحادثات الجديدة، و10 ثوانٍ للمدفوعات.",
     "Sound level": "مستوى الصوت",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "مستوى صوت الهاتف مهم أيضًا: ارفعه لتنبيه عالٍ."
+    "The phone's own volume also counts: turn it up for a loud alarm.": "مستوى صوت الهاتف مهم أيضًا: ارفعه لتنبيه عالٍ.",
+    "Having a problem? Chat with our team here in the app.": "هل لديك مشكلة؟ تحدث مع فريقنا هنا داخل التطبيق.",
+    "Chat with support": "تحدث مع الدعم",
+    "only you two can see this chat": "أنتما فقط من يرى هذه المحادثة",
+    "Support chat is not open yet. Please try again later.": "دردشة الدعم غير متاحة بعد. حاول لاحقًا.",
+    "You are the support person: customers' support chats come to your Chats.": "أنت مسؤول الدعم: تصل محادثات دعم العملاء إلى محادثاتك.",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "لا يوجد حساب 5PLUS بهذا الرقم. يجب على مسؤول الدعم إنشاء حساب في التطبيق أولًا.",
+    "Support chat person (their 5PLUS phone number)": "مسؤول دردشة الدعم (رقمه في 5PLUS)",
+    "Support WhatsApp number (optional)": "رقم واتساب الدعم (اختياري)",
+    "Support chats go to this person.": "تذهب محادثات الدعم إلى هذا الشخص.",
+    "Empty: customers see only WhatsApp.": "فارغ: يرى العملاء واتساب فقط.",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "يضغط العملاء «تحدث مع الدعم» في صفحة حسابهم ويتحدثون داخل التطبيق مع الشخص الذي تختاره هنا. يرد هذا الشخص من محادثاته في تطبيق 5PLUS. زر واتساب (اختياري) يفتح واتساب بالرقم أدناه."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "يمكن أن يحتوي المعرض على {0} صورة كحد أقصى.",

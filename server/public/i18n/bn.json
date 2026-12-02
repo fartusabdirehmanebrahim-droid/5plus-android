@@ -1645,7 +1645,18 @@
     "seconds": "সেকেন্ড",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "সাধারণ: নতুন অর্ডার ও চ্যাটে ২৫ সেকেন্ড, পেমেন্টে ১০ সেকেন্ড।",
     "Sound level": "শব্দের মাত্রা",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "ফোনের নিজের ভলিউমও কাজ করে: জোরে অ্যালার্মের জন্য বাড়িয়ে দিন।"
+    "The phone's own volume also counts: turn it up for a loud alarm.": "ফোনের নিজের ভলিউমও কাজ করে: জোরে অ্যালার্মের জন্য বাড়িয়ে দিন।",
+    "Having a problem? Chat with our team here in the app.": "কোনো সমস্যা? এখানেই অ্যাপে আমাদের টিমের সাথে চ্যাট করুন।",
+    "Chat with support": "সাপোর্টের সাথে চ্যাট",
+    "only you two can see this chat": "এই চ্যাট শুধু আপনারা দুজন দেখতে পান",
+    "Support chat is not open yet. Please try again later.": "সাপোর্ট চ্যাট এখনও চালু হয়নি। পরে আবার চেষ্টা করুন।",
+    "You are the support person: customers' support chats come to your Chats.": "আপনিই সাপোর্ট ব্যক্তি: গ্রাহকদের সাপোর্ট চ্যাট আপনার চ্যাটে আসে।",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "এই নম্বরে কোনো 5PLUS অ্যাকাউন্ট নেই। সাপোর্ট ব্যক্তিকে আগে অ্যাপে অ্যাকাউন্ট খুলতে হবে।",
+    "Support chat person (their 5PLUS phone number)": "সাপোর্ট চ্যাট ব্যক্তি (তার 5PLUS ফোন নম্বর)",
+    "Support WhatsApp number (optional)": "সাপোর্ট WhatsApp নম্বর (ঐচ্ছিক)",
+    "Support chats go to this person.": "সাপোর্ট চ্যাট এই ব্যক্তির কাছে যায়।",
+    "Empty: customers see only WhatsApp.": "খালি: গ্রাহকরা শুধু WhatsApp দেখেন।",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "গ্রাহকরা তাদের অ্যাকাউন্ট পেজে “সাপোর্টের সাথে চ্যাট” চাপেন এবং এখানে বেছে নেওয়া ব্যক্তির সাথে অ্যাপে চ্যাট করেন। সেই ব্যক্তি 5PLUS অ্যাপে তার চ্যাট থেকে উত্তর দেন। WhatsApp বোতাম (ঐচ্ছিক) নিচের নম্বরে WhatsApp খোলে।"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "একটি গ্যালারিতে {0}টি পর্যন্ত ছবি থাকতে পারে।",

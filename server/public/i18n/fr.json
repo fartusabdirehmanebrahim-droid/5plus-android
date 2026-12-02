@@ -1645,7 +1645,18 @@
     "seconds": "secondes",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Normale : 25 secondes pour les nouvelles commandes et discussions, 10 secondes pour les paiements.",
     "Sound level": "Niveau sonore",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "Le volume du téléphone compte aussi : montez-le pour une alarme forte."
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Le volume du téléphone compte aussi : montez-le pour une alarme forte.",
+    "Having a problem? Chat with our team here in the app.": "Un problème ? Discutez avec notre équipe ici, dans l’app.",
+    "Chat with support": "Discuter avec le support",
+    "only you two can see this chat": "vous seuls voyez cette discussion",
+    "Support chat is not open yet. Please try again later.": "Le chat du support n’est pas encore ouvert. Réessayez plus tard.",
+    "You are the support person: customers' support chats come to your Chats.": "Vous êtes la personne du support : les discussions des clients arrivent dans vos Discussions.",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "Aucun compte 5PLUS n’a ce numéro. La personne du support doit d’abord créer un compte dans l’app.",
+    "Support chat person (their 5PLUS phone number)": "Personne du chat support (son numéro 5PLUS)",
+    "Support WhatsApp number (optional)": "Numéro WhatsApp du support (facultatif)",
+    "Support chats go to this person.": "Les discussions du support vont à cette personne.",
+    "Empty: customers see only WhatsApp.": "Vide : les clients ne voient que WhatsApp.",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "Les clients appuient sur « Discuter avec le support » dans leur page Compte et discutent dans l’app avec la personne choisie ici. Elle répond depuis ses Discussions dans l’app 5PLUS. Le bouton WhatsApp (facultatif) ouvre WhatsApp avec le numéro ci-dessous."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Une galerie peut contenir jusqu’à {0} photos.",

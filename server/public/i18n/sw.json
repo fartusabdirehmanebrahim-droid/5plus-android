@@ -1645,7 +1645,18 @@
     "seconds": "sekunde",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Kawaida: sekunde 25 kwa oda na mazungumzo mapya, sekunde 10 kwa malipo.",
     "Sound level": "Kiwango cha sauti",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "Sauti ya simu yenyewe pia inahusika: iongeze kwa kengele kubwa."
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Sauti ya simu yenyewe pia inahusika: iongeze kwa kengele kubwa.",
+    "Having a problem? Chat with our team here in the app.": "Una tatizo? Ongea na timu yetu hapa ndani ya programu.",
+    "Chat with support": "Ongea na huduma kwa wateja",
+    "only you two can see this chat": "ni nyinyi wawili tu mnaoona mazungumzo haya",
+    "Support chat is not open yet. Please try again later.": "Mazungumzo ya msaada bado hayajafunguliwa. Tafadhali jaribu baadaye.",
+    "You are the support person: customers' support chats come to your Chats.": "Wewe ndiye mtu wa msaada: mazungumzo ya wateja yanakuja kwenye Mazungumzo yako.",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "Hakuna akaunti ya 5PLUS yenye namba hii. Mtu wa msaada lazima kwanza afungue akaunti kwenye programu.",
+    "Support chat person (their 5PLUS phone number)": "Mtu wa mazungumzo ya msaada (namba yake ya 5PLUS)",
+    "Support WhatsApp number (optional)": "Namba ya WhatsApp ya msaada (si lazima)",
+    "Support chats go to this person.": "Mazungumzo ya msaada yanaenda kwa mtu huyu.",
+    "Empty: customers see only WhatsApp.": "Tupu: wateja wanaona WhatsApp pekee.",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "Wateja wanabonyeza “Ongea na huduma kwa wateja” kwenye ukurasa wa Akaunti na kuongea ndani ya programu na mtu unayemchagua hapa. Mtu huyo anajibu kutoka Mazungumzo yake kwenye programu ya 5PLUS. Kitufe cha WhatsApp (si lazima) kinafungua WhatsApp kwa namba iliyo hapa chini."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Albamu inaweza kuwa na picha hadi {0}.",

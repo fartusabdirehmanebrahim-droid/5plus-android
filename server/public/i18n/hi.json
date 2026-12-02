@@ -1645,7 +1645,18 @@
     "seconds": "सेकंड",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "सामान्य: नए ऑर्डर और चैट के लिए 25 सेकंड, भुगतान के लिए 10 सेकंड।",
     "Sound level": "आवाज़ का स्तर",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "फ़ोन की अपनी आवाज़ भी मायने रखती है: तेज़ अलार्म के लिए उसे बढ़ाएँ।"
+    "The phone's own volume also counts: turn it up for a loud alarm.": "फ़ोन की अपनी आवाज़ भी मायने रखती है: तेज़ अलार्म के लिए उसे बढ़ाएँ।",
+    "Having a problem? Chat with our team here in the app.": "कोई समस्या? यहीं ऐप में हमारी टीम से चैट करें।",
+    "Chat with support": "सपोर्ट से चैट करें",
+    "only you two can see this chat": "यह चैट सिर्फ़ आप दोनों देख सकते हैं",
+    "Support chat is not open yet. Please try again later.": "सपोर्ट चैट अभी खुली नहीं है। कृपया बाद में कोशिश करें।",
+    "You are the support person: customers' support chats come to your Chats.": "आप सपोर्ट व्यक्ति हैं: ग्राहकों की सपोर्ट चैट आपकी चैट में आती हैं।",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "इस फ़ोन नंबर का कोई 5PLUS खाता नहीं है। सपोर्ट व्यक्ति को पहले ऐप में खाता बनाना होगा।",
+    "Support chat person (their 5PLUS phone number)": "सपोर्ट चैट व्यक्ति (उनका 5PLUS फ़ोन नंबर)",
+    "Support WhatsApp number (optional)": "सपोर्ट WhatsApp नंबर (वैकल्पिक)",
+    "Support chats go to this person.": "सपोर्ट चैट इस व्यक्ति के पास जाती हैं।",
+    "Empty: customers see only WhatsApp.": "खाली: ग्राहक सिर्फ़ WhatsApp देखते हैं।",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "ग्राहक अपने खाता पेज पर “सपोर्ट से चैट करें” दबाते हैं और यहाँ चुने गए व्यक्ति से ऐप में चैट करते हैं। वह व्यक्ति 5PLUS ऐप में अपनी चैट से जवाब देता है। WhatsApp बटन (वैकल्पिक) नीचे दिए नंबर पर WhatsApp खोलता है।"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "एक गैलरी में {0} फ़ोटो तक हो सकती हैं।",

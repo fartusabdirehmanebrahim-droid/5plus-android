@@ -1644,7 +1644,18 @@
     "seconds": "ilbiriqsi",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "Caadi: 25 ilbiriqsi dalabyada cusub iyo wada-hadallada, 10 ilbiriqsi lacag-bixinta.",
     "Sound level": "Heerka codka",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "Codka taleefanka laftiisa ayaa sidoo kale saameeya: kor u qaad si digniintu u dheeraato."
+    "The phone's own volume also counts: turn it up for a loud alarm.": "Codka taleefanka laftiisa ayaa sidoo kale saameeya: kor u qaad si digniintu u dheeraato.",
+    "Having a problem? Chat with our team here in the app.": "Dhib ma qabtaa? La sheekeyso kooxdayada halkan app-ka dhexdiisa.",
+    "Chat with support": "La sheekeyso taageerada",
+    "only you two can see this chat": "labadiinna oo kaliya ayaa arki kara sheekadan",
+    "Support chat is not open yet. Please try again later.": "Sheekada taageeradu weli ma furna. Fadlan mar dambe isku day.",
+    "You are the support person: customers' support chats come to your Chats.": "Adiga ayaa ah qofka taageerada: sheekooyinka taageerada macaamiishu waxay yimaadaan Wada-hadalladaada.",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "Ma jiro akoon 5PLUS oo leh lambarkan. Qofka taageeradu marka hore ha sameeyo akoon app-ka.",
+    "Support chat person (their 5PLUS phone number)": "Qofka sheekada taageerada (lambarkiisa 5PLUS)",
+    "Support WhatsApp number (optional)": "Lambarka WhatsApp-ka taageerada (ikhtiyaari)",
+    "Support chats go to this person.": "Sheekooyinka taageerada waxay u tagaan qofkan.",
+    "Empty: customers see only WhatsApp.": "Madhan: macaamiishu waxay arkaan WhatsApp oo kaliya.",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "Macaamiishu waxay riixaan “La sheekeyso taageerada” bogga Akoonkooda, waxayna app-ka kula sheekaystaan qofka aad halkan ka doorato. Qofkaasi wuxuu ka jawaabaa Wada-hadalladiisa app-ka 5PLUS. Badhanka WhatsApp (ikhtiyaari) wuxuu furaa WhatsApp lambarka hoose."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Bandhig sawir wuxuu yeelan karaa ilaa {0} sawir.",

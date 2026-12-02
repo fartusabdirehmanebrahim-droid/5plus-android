@@ -127,7 +127,7 @@ function publicSettings(s) {
     safePay: { merchant: !!s.safePay.merchant, number: !!s.safePay.number }, earnFeePct: s.earnFeePct, shopCharge: s.shopCharge, marketing: { on: !!s.marketing?.on, amount: Number(s.marketing?.amount) || 0, cur: s.marketing?.cur || "USD" },
     // "Shop by category" on the home screen: the categories the super admin chose, with their photos.
     homeCats: noDelivery(s, s.bizCats || [], "section").filter(c => c.home && s.services.some(v => v.id === c.section && v.visible)).map(c => ({ name: c.name, section: c.section, photo: c.photo || "" })),
-    priceWords: s.priceWords, tiers: s.tiers, show: s.show, support: s.support, voice: { script: s.voice.script, lang: s.voice.lang, hasAudio: !!s.voice.audio, audioVer: s.voice.audio?.ver || null } };
+    priceWords: s.priceWords, tiers: s.tiers, show: s.show, support: { whatsapp: s.support?.whatsapp || "", chat: !!s.support?.agent }, voice: { script: s.voice.script, lang: s.voice.lang, hasAudio: !!s.voice.audio, audioVer: s.voice.audio?.ver || null } };
 }
 
 /* ---------- live updates (Server-Sent Events) ---------- */
@@ -485,7 +485,16 @@ route("PUT", "/api/admin/settings", async (req, res) => {
   if (b.support) {
     const n = cleanNum(b.support.whatsapp);
     if (n && n.length < 9) fail("Enter the full WhatsApp number with country code.");
-    patch.support = { whatsapp: n };
+    // The support chat person: someone with a 5PLUS account. Customers' support chats go to them (empty = no chat).
+    let agent = 0, agentPhone = "";
+    const ph = cleanPhone(b.support.agent || "");
+    if (ph) {
+      const a = await db.get("SELECT id, role, suspended FROM users WHERE phone = ?", ph);
+      if (!a || a.role !== "customer" || a.suspended) fail("No 5PLUS account has this phone number. The support person must first create an account in the app.");
+      agent = a.id; agentPhone = ph;
+    }
+    patch.support = { whatsapp: n, agent, agentPhone };
+    if (agent) await db.run("UPDATE conversations SET seller_id = ? WHERE product_id IN (SELECT id FROM products WHERE service = 'support')", agent);
   }
   if (b.voice) {
     const cur = (await getSettings()).voice;

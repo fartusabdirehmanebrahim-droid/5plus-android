@@ -1786,6 +1786,7 @@ module.exports = function market(ctx) {
   // The number the Call button dials: the person's phone; for a service desk (Saba…), the service's phone.
   async function callNumber(uid, service) {
     const x = await db.get("SELECT phone, account_type FROM users WHERE id = ?", uid); if (!x) return "";
+    if (service === "support") return ""; // the support person's own number stays private
     if (x.account_type === "service") { const id = String(x.phone).replace(/^svc-/, ""); const sv = (await getSettings()).services.find(v => v.id === id); return String(sv?.phone || "").replace(/[^\d+]/g, ""); }
     return /^\d{6,15}$/.test(x.phone) ? "+252" + x.phone.replace(/^0/, "") : "";
   }
@@ -1857,9 +1858,9 @@ module.exports = function market(ctx) {
     const readAt = me === c.buyer_id ? c.buyer_read_at : c.seller_read_at;
     const unread = (await db.get("SELECT COUNT(*) AS n FROM messages WHERE conv_id = ? AND sender_id != ? AND created_at > ?", c.id, me, readAt)).n;
     const p = await db.get("SELECT p.name, p.images, p.service, s.name AS shop_name FROM products p JOIN shops s ON s.id = p.shop_id WHERE p.id = ?", c.product_id);
-    const img = JSON.parse(p?.images || "[]")[0], ticket = p?.service === "ticket";
-    return { id: c.id, product_id: c.product_id, product_name: ticket ? "Ticket enquiry" : p?.name || "Product", image: img ? "/media/" + img : null, kind: ticket ? "ticket" : "product",
-      with_name: ticket && me === c.buyer_id ? p.shop_name : o?.name || "Someone", i_am: me === c.buyer_id ? "buyer" : "seller", last: last && { ...last, body: msgPreview(last) }, unread, last_at: c.last_at,
+    const img = JSON.parse(p?.images || "[]")[0], ticket = p?.service === "ticket", support = p?.service === "support";
+    return { id: c.id, product_id: c.product_id, product_name: ticket ? "Ticket enquiry" : support ? "Technical support" : p?.name || "Product", image: img ? "/media/" + img : null, kind: ticket ? "ticket" : support ? "support" : "product",
+      with_name: (ticket || support) && me === c.buyer_id ? p.shop_name : o?.name || "Someone", i_am: me === c.buyer_id ? "buyer" : "seller", last: last && { ...last, body: msgPreview(last) }, unread, last_at: c.last_at,
       with_phone: await callNumber(other, p?.service), other_read_at: (me === c.buyer_id ? c.seller_read_at : c.buyer_read_at) || 0,
       with_calls_off: me === c.buyer_id ? callsOffUntil((await db.get("SELECT calls_off_until FROM users WHERE id = ?", other))?.calls_off_until) : 0 };
   }
@@ -1893,6 +1894,45 @@ module.exports = function market(ctx) {
     const u = await needUser(req), c = await convFor(id, u), b = await readJson(req, 15 * 1024 * 1024);
     rateLimit(req, 60, 60000, "chat");
     send(res, 200, { message: await postMessage(c, u.id, u.name, b) });
+  });
+
+  /* ---------- Technical support chat ---------- */
+  // Customers chat with "5PLUS Support"; the person the admin assigned (Settings → Technical support) answers from
+  // their own Chats. A hidden support product holds the chats, so they work like any other chat.
+  async function supportProduct() {
+    const phone = "svc-support";
+    let du = await db.get("SELECT * FROM users WHERE phone = ?", phone);
+    if (!du) {
+      await db.run("INSERT INTO users (name, phone, role, pin_hash, created_at, ref_code, account_type, suspended) VALUES ('5PLUS Support', ?, 'customer', ?, ?, ?, 'service', 1)",
+        phone, hashSecret(crypto.randomBytes(16).toString("hex")), now(), await newRefCode());
+      du = await db.get("SELECT * FROM users WHERE phone = ?", phone);
+    }
+    let shop = await db.get("SELECT * FROM shops WHERE owner_id = ?", du.id);
+    if (!shop) {
+      await db.run("INSERT INTO shops (owner_id, name, sub_until, plan, created_at, profile, suspended) VALUES (?, '5PLUS Support', 4102444800000, 'service', ?, '{}', 0)", du.id, now());
+      shop = await db.get("SELECT * FROM shops WHERE owner_id = ?", du.id);
+    }
+    let p = await db.get("SELECT * FROM products WHERE shop_id = ? AND service = 'support' AND deleted = 0", shop.id);
+    if (!p) {
+      const pid = crypto.randomUUID();
+      await db.run(`INSERT INTO products (id, shop_id, name, description, price, cur, mode, images, video, comm_type, comm_value, service, price_hidden, price_label, country, hidden, approval, created_at, updated_at)
+        VALUES (?, ?, 'Technical support', '', 0, 'USD', 'buy', '[]', '', 'flat', 0, 'support', 1, '', '', 1, 'approved', ?, ?)`, pid, shop.id, now(), now());
+      p = await db.get("SELECT * FROM products WHERE id = ?", pid);
+    }
+    return p;
+  }
+  route("POST", "/api/support/chat", async (req, res) => {
+    const u = await needRole(req, "customer"), agent = Number((await getSettings()).support?.agent) || 0;
+    if (!agent) fail("Support chat is not open yet. Please try again later.");
+    if (agent === u.id) fail("You are the support person: customers' support chats come to your Chats.");
+    const p = await supportProduct();
+    let c = await db.get("SELECT * FROM conversations WHERE product_id = ? AND buyer_id = ?", p.id, u.id);
+    if (!c) {
+      const cid = crypto.randomUUID();
+      await db.run("INSERT INTO conversations (id, product_id, buyer_id, seller_id, last_at) VALUES (?, ?, ?, ?, ?)", cid, p.id, u.id, agent, now());
+      c = await db.get("SELECT * FROM conversations WHERE id = ?", cid);
+    } else if (c.seller_id !== agent) { await db.run("UPDATE conversations SET seller_id = ? WHERE id = ?", agent, c.id); c.seller_id = agent; }
+    send(res, 200, { chat: await convRow(c, u.id) });
   });
 
   /* ---------- chat with a service (Saba Multi Services and other services run by their admins) ---------- */

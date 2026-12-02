@@ -1645,7 +1645,18 @@
     "seconds": "ሰከንድ",
     "Normal: 25 seconds for new orders and chats, 10 seconds for payments.": "መደበኛ፦ ለአዲስ ትዕዛዞች እና ውይይቶች 25 ሰከንድ፣ ለክፍያዎች 10 ሰከንድ።",
     "Sound level": "የድምፅ መጠን",
-    "The phone's own volume also counts: turn it up for a loud alarm.": "የስልኩ ድምፅም ይቆጠራል፦ ለከፍተኛ ማንቂያ ከፍ ያድርጉት።"
+    "The phone's own volume also counts: turn it up for a loud alarm.": "የስልኩ ድምፅም ይቆጠራል፦ ለከፍተኛ ማንቂያ ከፍ ያድርጉት።",
+    "Having a problem? Chat with our team here in the app.": "ችግር አለ? እዚሁ በመተግበሪያው ውስጥ ከቡድናችን ጋር ይወያዩ።",
+    "Chat with support": "ከድጋፍ ጋር ይወያዩ",
+    "only you two can see this chat": "ይህን ውይይት የምታዩት እናንተ ሁለታችሁ ብቻ ናችሁ",
+    "Support chat is not open yet. Please try again later.": "የድጋፍ ውይይት ገና አልተከፈተም። እባክዎ ቆይተው ይሞክሩ።",
+    "You are the support person: customers' support chats come to your Chats.": "እርስዎ የድጋፍ ሰው ነዎት፦ የደንበኞች የድጋፍ ውይይቶች ወደ ውይይቶችዎ ይመጣሉ።",
+    "No 5PLUS account has this phone number. The support person must first create an account in the app.": "ይህ ስልክ ቁጥር ያለው የ5PLUS መለያ የለም። የድጋፍ ሰው መጀመሪያ በመተግበሪያው መለያ መፍጠር አለበት።",
+    "Support chat person (their 5PLUS phone number)": "የድጋፍ ውይይት ሰው (የ5PLUS ስልክ ቁጥሩ)",
+    "Support WhatsApp number (optional)": "የድጋፍ WhatsApp ቁጥር (አማራጭ)",
+    "Support chats go to this person.": "የድጋፍ ውይይቶች ወደዚህ ሰው ይሄዳሉ።",
+    "Empty: customers see only WhatsApp.": "ባዶ፦ ደንበኞች WhatsApp ብቻ ያያሉ።",
+    "Customers press “Chat with support” on their Account page and chat in the app with the person you choose here. That person answers from their own Chats in the 5PLUS app. The WhatsApp button (optional) opens WhatsApp with the number below.": "ደንበኞች በመለያ ገጻቸው “ከድጋፍ ጋር ይወያዩ” ይጫኑ እና እዚህ ከሚመርጡት ሰው ጋር በመተግበሪያው ይወያያሉ። ያ ሰው በ5PLUS መተግበሪያ ውይይቶቹ ይመልሳል። የWhatsApp ቁልፍ (አማራጭ) በታች ባለው ቁጥር WhatsApp ይከፍታል።"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "አንድ ጋለሪ እስከ {0} ፎቶዎች ሊኖሩት ይችላል።",

@@ -1238,8 +1238,9 @@ function vMe() {
     </div><span class="note">Saved at signup. To change a saved number, contact support.</span></div>
     ${missing.length ? `<div class="field"><label>Add a missing wallet</label>${walletFields("aw", {}, missing)}</div>
       <div class="row-actions"><button class="btn btn-primary" id="save-wallets" style="min-height:42px;padding:10px 16px">Add number</button><span class="note" id="w-msg" role="status"></span></div>` : ""}
-    <div class="leg"><div><b style="font-family:var(--display)">Technical support</b><p class="note" style="margin:4px 0 0">Having a problem? Chat with our team on WhatsApp.</p></div>
-      ${wa ? `<a class="btn wa-btn btn-block" href="https://wa.me/${wa}" target="_blank" rel="noopener">${ICON.wa}Chat on WhatsApp</a><span class="note">WhatsApp: <span class="num">+${wa}</span></span>` : `<span class="note">Support contact coming soon.</span>`}
+    <div class="leg"><div><b style="font-family:var(--display)">Technical support</b><p class="note" style="margin:4px 0 0">${settings.support?.chat ? "Having a problem? Chat with our team here in the app." : "Having a problem? Chat with our team on WhatsApp."}</p></div>
+      ${settings.support?.chat ? `<button class="btn btn-primary btn-block" id="support-chat">${SUUQ.CHAT_ICON || ""}Chat with support</button>` : ""}
+      ${wa ? `<a class="btn wa-btn btn-block" href="https://wa.me/${wa}" target="_blank" rel="noopener">${ICON.wa}Chat on WhatsApp</a><span class="note">WhatsApp: <span class="num">+${wa}</span></span>` : settings.support?.chat ? "" : `<span class="note">Support contact coming soon.</span>`}
     </div>
     ${S.user.account_type === "merchant" ? `<div class="leg"><div class="sum-row"><span>Account type</span><b>Merchant</b></div></div>` : `<div class="leg"><b style="font-family:var(--display)">Want to sell in Suuq?</b><p class="note" style="margin:0">Register as a merchant with your shop or company details.</p><button class="btn btn-merchant btn-block" id="become-merchant">${SUUQ_ICONS.shop}Become a merchant</button></div>`}
     ${tonePicker()}
@@ -1394,6 +1395,7 @@ function bind() {
     catch (e) { document.getElementById("w-msg").textContent = e.message; }
   });
   click("logout", logout);
+  click("support-chat", () => SUUQ.openSupportChat());
 }
 async function doLogin() {
   S.busy = true; render();
@@ -1817,6 +1819,8 @@ function fillAdmin() {
       <div class="mini"><label for="us-${s.id}-USD"><span class="cur cur-USD">USD</span> code</label><div class="suffix"><input id="us-${s.id}-USD" placeholder="*880*" value="${esc(full.ussd[s.id]?.USD || "")}"></div></div>
     </div></div>`).join("");
   $("#wa-num").value = full.support.whatsapp || "";
+  $("#sup-agent").value = full.support.agentPhone || "";
+  $("#sup-agent-note").textContent = full.support.agent ? "Support chats go to this person." : "Empty: customers see only WhatsApp.";
   $("#voice-script").value = full.voice.script || "";
   const a = full.voice.audio;
   $("#voice-now").innerHTML = a ? `<span class="pill sent">Recording</span><span>${esc(a.name)} · ${(a.size / 1024).toFixed(0)} KB</span>` : `<span class="pill waiting">Spoken text</span><span>No recording yet. The app reads the text below aloud.</span>`;
@@ -1832,7 +1836,7 @@ $("#save-agentnums").onclick = () => {
   SERVICES.forEach(s => { agentNums[s.id] = $(`#an-${s.id}`).value; ussd[s.id] = { SLSH: $(`#us-${s.id}-SLSH`).value, USD: $(`#us-${s.id}-USD`).value }; });
   saveSettings({ agentNums, ussd }, "#st-agentnums");
 };
-$("#save-support").onclick = () => saveSettings({ support: { whatsapp: $("#wa-num").value } }, "#st-support");
+$("#save-support").onclick = () => saveSettings({ support: { whatsapp: $("#wa-num").value, agent: $("#sup-agent").value } }, "#st-support");
 let pendingFile = null;
 $("#voice-file").onchange = e => { pendingFile = e.target.files[0] || null; if (pendingFile) msg("#st-voice", `“${pendingFile.name}” is ready. Press Save voice guide.`); };
 $("#save-voice").onclick = async () => {
