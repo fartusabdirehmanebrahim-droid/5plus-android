@@ -14,7 +14,7 @@ const crypto = require("node:crypto");
   }
 })();
 
-const { init, nextShopNo, newRefCode, PROOF_WALLETS, ARTS, db, DATA_DIR, WALLETS, CURS, getSettings, saveSettings, seedAdmin, cleanPhone, cleanNum, deliveryOn, noDelivery } = require("./db");
+const { init, nextShopNo, newRefCode, PROOF_WALLETS, ARTS, db, DATA_DIR, WALLETS, CURS, getSettings, saveSettings, seedAdmin, cleanPhone, cleanNum, deliveryOn, noDelivery, addProductLists } = require("./db");
 const { hashSecret, checkSecret, signToken, verifyToken, parseCookies, cookieHeader } = require("./security");
 
 const SECRET = process.env.JWT_SECRET || "";
@@ -778,5 +778,6 @@ const PORT = Number(process.env.PORT) || 3000;
 (async () => {
   await init();
   await seedAdmin();
+  try { await addProductLists(); } catch (e) { console.error("Product list not added:", e.message); }
   server.listen(PORT, () => console.log(`Sarrif running on http://localhost:${PORT} (database: ${db.kind === "postgres" ? "PostgreSQL" : "SQLite"})`));
 })().catch(e => { console.error("Could not start:", e.message); process.exit(1); });

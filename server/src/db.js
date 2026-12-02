@@ -524,6 +524,7 @@ async function getSettings() {
     addedCats.add(name);
   }
   s.addedCats = [...addedCats];
+  s.imports = Array.isArray(saved.imports) ? saved.imports : []; // product lists already added once (see addProductLists)
   s.ticketAdminAgency = Number(saved.ticketAdminAgency) || 0; // the Ticket admin's agency: it gets half of all ticket requests
   if (saved.safePay) s.safePay = { ...s.safePay, ...saved.safePay, codes: { SLSH: { ...s.safePay.codes.SLSH, ...(saved.safePay.codes?.SLSH || {}) }, USD: { ...s.safePay.codes.USD, ...(saved.safePay.codes?.USD || {}) } } };
   if (saved.walletTopup) s.walletTopup = { ...s.walletTopup, ...saved.walletTopup, ussd: { ...s.walletTopup.ussd, ...(saved.walletTopup.ussd || {}) }, numbers: { ...s.walletTopup.numbers, ...(saved.walletTopup.numbers || {}) } };
@@ -533,6 +534,38 @@ async function saveSettings(patch) {
   const next = { ...await getSettings(), ...patch };
   await db.run("INSERT INTO settings (key, value) VALUES ('app', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", JSON.stringify(next));
   return next;
+}
+
+// Product lists added once to an existing shop (photos in public/photos/products). Each list runs only one time,
+// and a product the shop already has (same name) is never added twice.
+const PRODUCT_LISTS = [
+  { key: "asha-electronics-2026-12", shop: "Asha Electronics", items: [
+    { name: "Nikon DSLR camera with 18-55mm lens", price: 380, comm: ["percent", 5], photo: "dslr-camera", description: "24 MP DSLR camera with an 18-55 mm zoom lens and a flip-out screen. Battery, charger and strap included." },
+    { name: "Android smartphone, teal, 32 GB", price: 95, comm: ["flat", 5], photo: "teal-smartphone", description: "4.5-inch screen, 32 GB storage, dual SIM. Comes with a charger." },
+    { name: "Split air conditioner, 1.5 ton", price: 320, comm: ["flat", 15], photo: "air-conditioner", description: "Quiet wall-mounted air conditioner for rooms up to 20 m². Cooling and fan modes, remote control included." },
+    { name: "White smartphone, 64 GB", price: 120, comm: ["percent", 5], photo: "white-smartphone", description: "Slim smartphone with a 4.7-inch screen and 64 GB storage. Clean, fully working, with charger." },
+    { name: "All-in-one desktop computer, 21.5-inch", price: 450, comm: ["flat", 20], photo: "all-in-one-computer", description: "21.5-inch all-in-one computer with keyboard and mouse. Good for office, school and home." },
+  ] },
+];
+async function addProductLists() {
+  const done = new Set((await getSettings()).imports);
+  for (const list of PRODUCT_LISTS) {
+    if (done.has(list.key)) continue;
+    const shop = await db.get("SELECT id FROM shops WHERE name = ? ORDER BY id LIMIT 1", list.shop);
+    if (shop) {
+      let t = Date.now();
+      for (const it of list.items) {
+        if (await db.get("SELECT 1 AS x FROM products WHERE shop_id = ? AND name = ? AND deleted = 0", shop.id, it.name)) continue;
+        const file = `prod-${require("node:crypto").randomUUID()}.jpg`;
+        await db.files.put(file, fs.readFileSync(path.join(__dirname, "..", "public", "photos", "products", it.photo + ".jpg")));
+        t += 1000;
+        await db.run(`INSERT INTO products (id, shop_id, name, description, price, cur, mode, images, video, comm_type, comm_value, service, approval, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, 'USD', 'buy', ?, '', ?, ?, 'suuq', 'approved', ?, ?)`, require("node:crypto").randomUUID(), shop.id, it.name, it.description, it.price, JSON.stringify([file]), it.comm[0], it.comm[1], t, t);
+      }
+      console.log(`Added the product list ${list.key} to ${list.shop}.`);
+    }
+    done.add(list.key); await saveSettings({ imports: [...done] });
+  }
 }
 
 async function seedAdmin() {
@@ -556,4 +589,4 @@ function cleanNum(p) { return String(p || "").replace(/\D/g, ""); }
 // While delivery is switched off, the Delivery service and the Delivery Man category are left out of every list.
 const deliveryOn = s => !!s?.delivery?.on;
 const noDelivery = (s, list, key = "id") => deliveryOn(s) ? list : list.filter(x => (key === "id" ? x.id : x.section) !== "delivery");
-module.exports = { deliveryOn, noDelivery, init, nextShopNo, newRefCode, PROOF_WALLETS, ARTS, db, DATA_DIR, WALLETS, CURS, getSettings, saveSettings, seedAdmin, cleanPhone, cleanNum, DEFAULT_BIZ_CATS };
+module.exports = { deliveryOn, noDelivery, addProductLists, init, nextShopNo, newRefCode, PROOF_WALLETS, ARTS, db, DATA_DIR, WALLETS, CURS, getSettings, saveSettings, seedAdmin, cleanPhone, cleanNum, DEFAULT_BIZ_CATS };

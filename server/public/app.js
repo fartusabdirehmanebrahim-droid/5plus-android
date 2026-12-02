@@ -519,6 +519,20 @@ let walletShown = false;
 const walletHidden = () => !walletShown;
 // Search on the services page: shop number, shop or company name, merchant name, product name or service name.
 // One service tile, the same on "Choose a service" and in search results.
+// "From Suuq" on the home screen: a row of products right after the first row of services (with iBedel).
+function homeProducts(list) {
+  if (!list.some(h => h.id === "suuq")) return "";
+  if (S.homeProds === undefined) {
+    S.homeProds = null;
+    api("/api/suuq/products?service=suuq&q=").then(r => { S.homeProds = (r.products || []).filter(p => p.images?.length && !p.out_of_stock).slice(0, 12); if (S.service === "hub" || !S.service) render(); }).catch(() => { S.homeProds = []; });
+  }
+  const ps = S.homeProds || [];
+  if (!ps.length) return "";
+  return `<div class="home-prods"><div class="hp-head"><b>From Suuq</b><button data-svcgo="suuq">See all ›</button></div>
+    <div class="hp-row">${ps.map(p => `<button class="hp-card" data-homeprod="${esc(p.id)}"><span class="hp-img"><img src="${esc(p.images[0])}" alt="" loading="lazy"></span>
+      <span class="hp-name" data-no-i18n>${esc(p.name)}</span><b class="num">${p.price_hidden ? esc(p.price_label || "Ask for the price") : fmt(p.price, p.cur)}</b></button>`).join("")}</div></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-homeprod]"); if (b) SUUQ.openHomeProduct(b.dataset.homeprod); });
 const hubTile = h => `<button class="hub-tile ${h.ready ? "is-ready" : ""}" data-svcgo="${esc(h.id)}">
       <span class="hub-art">${(h.gallery || []).length ? slideShow(h.gallery) : ART(h.art, h.photo)}${window.SarrifArt ? SarrifArt.icon(h.art) : ""}</span>
       <span class="hub-body"><b>${esc(h.name)}</b><small>${esc(h.sub)}</small></span></button>`;
@@ -606,7 +620,7 @@ function vHub() {
         ${w && w.earnings ? earnRow(w) : ""}</div>`}
     ${S.user.account_type === "merchant" ? `<button class="merchant-card" data-svcgo="myshop"><span class="hm-ic">${SUUQ_ICONS.shop}</span><span><span class="label">Merchant</span><b>My shop dashboard</b><small>Products, orders, sales report and subscription</small></span><span aria-hidden="true">›</span></button>` : ""}
     <h3 style="font-size:17px">Choose a service</h3>
-    ${list.length ? `<div class="hub-grid">${list.map((h, i) => hubTile(h) + (i === Math.min(1, list.length - 1) ? pauseBanner() : "")).join("")}</div>`
+    ${list.length ? `<div class="hub-grid">${list.map((h, i) => hubTile(h) + (i === Math.min(1, list.length - 1) ? homeProducts(list) + pauseBanner() : "")).join("")}</div>`
       : `<div class="empty">No services are open right now. Please check again later.</div>`}
     ${(settings.homeCats || []).length ? `<h3 style="font-size:17px">Shop by category</h3><div class="hub-grid">${settings.homeCats.map(SUUQ.catTile).join("")}</div>` : ""}
     </div>
