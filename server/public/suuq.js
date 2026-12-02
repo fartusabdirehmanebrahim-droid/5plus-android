@@ -632,7 +632,7 @@ const SUUQ = (() => {
 
   /* ---------- customer views ---------- */
   function walletChip() {
-    const b = st.wallet?.balances; if (!b) return "";
+    const b = st.wallet?.balances; if (!b || settings.walletOn === false) return "";
     return `<button class="wal-chip" data-svcgo="wallet" aria-label="Open wallet">${ICON_W}<span>${money(b.USD, "USD")}</span><span>${money(b.SLSH, "SLSH")}</span></button>`;
   }
   const ICON_W = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>';
@@ -835,7 +835,8 @@ const SUUQ = (() => {
         <button class="btn btn-primary btn-block" data-sq="multiorders">See my orders</button><button class="btn btn-ghost btn-block" data-sq="closemulti">Keep shopping</button></div></div>`;
     }
     const cur = m.items[0]?.p.cur || "USD", total = m.items.reduce((a, x) => a + x.p.price * x.qty, 0), bal = st.wallet?.balances?.[cur] ?? 0;
-    const safeOk = payOptions({}, null).safe.ok; if (!safeOk) m.method = "wallet";
+    const mOpts = payOptions({}, null), safeOk = mOpts.safe.ok, walOk = mOpts.wallet.ok;
+    if (!safeOk) m.method = "wallet"; else if (!walOk) m.method = "safe";
     const wal = m.method === "wallet", low = wal && bal < total, fee = wal ? 0 : payFeeOf(cur, total);
     return `<div class="sheet"><div class="sheet-card">
       <h3 style="font-size:19px">Buy ${m.items.length} product${m.items.length > 1 ? "s" : ""}</h3>
@@ -847,7 +848,7 @@ const SUUQ = (() => {
       <div class="summary"><div class="sum-row total"><span>Total</span><b class="num">${money(total, cur)}</b></div>
         ${wal ? `<div class="sum-row"><span>Your wallet</span><b class="num" style="color:${low ? "var(--danger)" : "var(--ink)"}">${money(bal, cur)}</b></div>` : `${fee ? `<div class="sum-row"><span>Charge</span><b class="num">${money(fee, cur)}</b></div>` : ""}<div class="sum-row total"><span>You pay</span><b class="num">${money(total + fee, cur)}</b></div>`}</div>
       ${safeOk ? `<div class="paym" role="radiogroup" aria-label="How do you want to pay?"><b class="paym-h">How do you want to pay?</b>
-        ${["wallet", "safe"].map(k => `<button class="paym-opt" role="radio" data-mpaym="${k}" aria-checked="${m.method === k}"><span class="paym-ic ${k}">${PAY_IC[k]}</span><span class="paym-t"><b>${PAY_NAME[k]}</b><small>${k === "wallet" ? `Balance ${money(bal, cur)} · held safely until you receive it` : "One payment by phone for everything · held safely until you receive it"}</small></span><span class="paym-dot"></span></button>`).join("")}</div>` : ""}
+        ${["wallet", "safe"].filter(k => k !== "wallet" || walOk).map(k => `<button class="paym-opt" role="radio" data-mpaym="${k}" aria-checked="${m.method === k}"><span class="paym-ic ${k}">${PAY_IC[k]}</span><span class="paym-t"><b>${PAY_NAME[k]}</b><small>${k === "wallet" ? `Balance ${money(bal, cur)} · held safely until you receive it` : "One payment by phone for everything · held safely until you receive it"}</small></span><span class="paym-dot"></span></button>`).join("")}</div>` : ""}
       ${low ? topupInline(cur, total, m) : `<div class="field"><label for="ms-pin">${m.method === "safe" ? "Enter your PIN. Your phone dials straight away" : "Enter your PIN to place the order"}</label>${pinInput("ms-pin", m.pin)}</div>`}
       <div class="err" role="alert">${esc(m.err || "")}</div>
       ${low ? "" : `<button class="btn btn-primary btn-block" data-sq="multipay" ${(m.pin || "").length === 4 ? "" : "disabled"}>Pay ${money(wal ? total : total + fee, cur)}</button>`}
@@ -978,11 +979,12 @@ const SUUQ = (() => {
   }
   function payOptions(payShop, shop) {
     const sp = settings.safePay || {}, ps = payShop || {};
-    return { wallet: { merchant: false, number: false, ok: true }, safe: { merchant: !!sp.merchant, number: !!sp.number, ok: !!(sp.merchant || sp.number) }, shop: { merchant: !!ps.merchant, number: !!ps.number, ok: !!(ps.merchant || ps.number) && shop?.mode !== "none" } };
+    return { wallet: { merchant: false, number: false, ok: settings.walletOn !== false }, safe: { merchant: !!sp.merchant, number: !!sp.number, ok: !!(sp.merchant || sp.number) }, shop: { merchant: !!ps.merchant, number: !!ps.number, ok: !!(ps.merchant || ps.number) && shop?.mode !== "none" } };
   }
+  const firstPay = opts => ["wallet", "safe", "shop"].find(m => opts[m].ok) || "wallet";
   function payChooser(box, cur, total, payShop, shop) {
     const opts = payOptions(payShop, shop);
-    if (!box.method || !opts[box.method].ok) box.method = "wallet";
+    if (!box.method || !opts[box.method].ok) box.method = firstPay(opts);
     const bal = st.wallet?.balances?.[cur] ?? 0;
     const sub = { wallet: `Balance ${money(bal, cur)} · held safely until you receive it`, safe: "Pay to the money processor · held safely until you receive it", shop: "Pay straight to the merchant" };
     const o = opts[box.method];
@@ -1036,7 +1038,7 @@ const SUUQ = (() => {
       <button class="btn btn-ghost btn-block" data-sq="closesheet">Cancel</button></div></div>`;
     const total = p.price * os.qty, bal = st.wallet?.balances?.[p.cur] ?? 0;
     const shopI = shopInfoOf(p, os.qty);
-    if (p.mode === "buy" && (!os.method || !payOptions(p.pay_shop, shopI)[os.method].ok)) os.method = "wallet";
+    if (p.mode === "buy" && (!os.method || !payOptions(p.pay_shop, shopI)[os.method].ok)) os.method = firstPay(payOptions(p.pay_shop, shopI));
     const wal = os.method === "wallet", low = p.mode === "buy" && wal && bal < total;
     return `<div class="sheet"><div class="sheet-card">
       <h3 style="font-size:19px">${p.mode === "buy" ? "Buy" : "Book"} ${esc(p.name)}</h3>
@@ -1143,7 +1145,7 @@ const SUUQ = (() => {
     const o = st.orders.find(x => x.id === ps.id); if (!o) return "";
     const bal = st.wallet?.balances?.[o.cur] ?? 0;
     const shopI = { mode: o.shop_mode || "wallet", discount: o.shop_discount || 0 };
-    if (!ps.method || !payOptions(ps.pay_shop, shopI)[ps.method].ok) ps.method = "wallet";
+    if (!ps.method || !payOptions(ps.pay_shop, shopI)[ps.method].ok) ps.method = firstPay(payOptions(ps.pay_shop, shopI));
     const wal = ps.method === "wallet", low = wal && bal < o.total;
     return `<div class="sheet"><div class="sheet-card">
       <h3 style="font-size:19px">Pay for ${esc(o.product_name)} × ${o.qty}</h3>
@@ -2325,6 +2327,22 @@ const SUUQ = (() => {
   }
   // Marketing reward program (super admin): on/off, the reward, every marketer and every review.
   let mkAdm = null;
+  // Show or hide the 5PLUS wallet (balance, top up and paying from the wallet) for every customer.
+  function renderWalletSwitch() {
+    const host = document.getElementById("sup-wallets"); if (!host) return;
+    document.getElementById("wal-vis")?.remove();
+    const on = settings.walletOn !== false;
+    host.insertAdjacentHTML("afterbegin", `<div class="panel" id="wal-vis"><div class="panel-head"><div><h3>5PLUS wallet</h3>
+      <p>When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.</p></div></div>
+      <label class="switch-row"><input type="checkbox" id="wal-on" ${on ? "checked" : ""}><span>${on ? "Wallet is visible to customers" : "Wallet is hidden from customers"}</span></label>
+      <span class="status-msg" id="st-wal"></span></div>`);
+    const cb = document.getElementById("wal-on");
+    cb.onchange = async () => {
+      cb.disabled = true;
+      try { const r = await api("/api/super/wallet-visible", { method: "PUT", body: { on: cb.checked } }); settings.walletOn = r.on; renderWalletSwitch(); msg("#st-wal", "Saved.", "ok"); }
+      catch (e) { cb.checked = !cb.checked; cb.disabled = false; msg("#st-wal", e.message, "bad"); }
+    };
+  }
   async function renderMarketingAdmin() {
     const host = document.getElementById("sup-wallets"); if (!host) return;
     if (!mkAdm) { try { mkAdm = await api("/api/super/marketing"); } catch { return; } }
@@ -2425,6 +2443,7 @@ const SUUQ = (() => {
         <div class="hist">${income.tx.map(t => `<div class="hist-item"><div class="t"><b>${esc(t.label)}</b><small>${new Date(t.created_at).toLocaleString()} · ${esc(t.note)}</small></div><div class="a num" style="color:var(--green)">+${money(t.amount, t.cur)}</div></div>`).join("") || `<div class="empty">No income yet.</div>`}</div></div>`;
     bindCharges();
     renderMarketingAdmin();
+    renderWalletSwitch();
     el.insertAdjacentHTML("afterbegin", safePanel()); bindSafePanel();
     el.insertAdjacentHTML("afterbegin", heldPanel()); bindHeldPanel();
     el.querySelectorAll("[data-tpt]").forEach(b => b.onclick = () => { topupsTab = b.dataset.tpt; topups = null; renderSuperWallets(); });

@@ -1634,7 +1634,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "لا تزال محفظتك تحتوي على مال. أرسله أولًا ثم احذف حسابك.",
     "You still have earnings. Withdraw them first, then delete your account.": "لا تزال لديك أرباح. اسحبها أولًا ثم احذف حسابك.",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "لديك طلبات لم تكتمل. أكملها أو ألغها أولًا ثم احذف حسابك.",
-    "Staff accounts are removed by the super admin.": "يحذف المشرف العام حسابات الموظفين."
+    "Staff accounts are removed by the super admin.": "يحذف المشرف العام حسابات الموظفين.",
+    "5PLUS wallet": "محفظة 5PLUS",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "عند الإخفاء، لا يرى العملاء بطاقة المحفظة أو الشحن، ولا يمكنهم الدفع من المحفظة: يدفعون بالدفع الآمن أو الدفع للمتجر. يبقى المال الموجود في المحافظ كما هو.",
+    "Wallet is visible to customers": "المحفظة ظاهرة للعملاء",
+    "Wallet is hidden from customers": "المحفظة مخفية عن العملاء",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "الدفع من المحفظة غير متاح. اختر الدفع الآمن أو الدفع للمتجر."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "يمكن أن يحتوي المعرض على {0} صورة كحد أقصى.",

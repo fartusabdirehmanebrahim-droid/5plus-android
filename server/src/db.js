@@ -442,6 +442,8 @@ const DEFAULT_SETTINGS = {
   // Marketing reward program: marketers register merchants with their code and teach them the app (the Learn 5PLUS
   // lesson). When the merchant finishes the lesson and rates the marketer, the marketer earns this reward. Off = hidden.
   marketing: { on: false, amount: 1, cur: "USD" },
+  // The 5PLUS wallet (balance, top up, paying from the wallet). The super admin can hide it from customers.
+  wallet: { on: true },
   // Delivery (Delivery service, Delivery Man category, "Get a delivery man") is switched off for now.
   delivery: { on: false },
   walletTopup: { number: "", numbers: { USD: "", SLSH: "" }, ussd: { USD: "*880*", SLSH: "*220*" } },
@@ -510,6 +512,7 @@ async function getSettings() {
   if (Array.isArray(saved.shopCharge) && saved.shopCharge.length) s.shopCharge = saved.shopCharge;
   else if (Number(saved.shopChargePct) > 0) s.shopCharge = [{ country: "*", type: "pct", pct: Number(saved.shopChargePct), USD: 0, SLSH: 0 }]; // the first version: one percent
   if (saved.marketing) s.marketing = { ...s.marketing, ...saved.marketing };
+  if (saved.wallet) s.wallet = { on: saved.wallet.on !== false };
   if (saved.delivery) s.delivery = { on: !!saved.delivery.on };
   if (Array.isArray(saved.bizCats)) s.bizCats = saved.bizCats;
   // Categories saved before photos and "Shop by category" existed get the built-in photo and the default setting.

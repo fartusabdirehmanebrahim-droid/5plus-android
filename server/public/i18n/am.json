@@ -1634,7 +1634,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "ዋሌትዎ አሁንም ገንዘብ አለው። መጀመሪያ ይላኩት፣ ከዚያ መለያዎን ይሰርዙ።",
     "You still have earnings. Withdraw them first, then delete your account.": "አሁንም ገቢ አለዎት። መጀመሪያ ያውጡት፣ ከዚያ መለያዎን ይሰርዙ።",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "ያልተጠናቀቁ ትዕዛዞች አሉዎት። መጀመሪያ ያጠናቅቁ ወይም ይሰርዙ፣ ከዚያ መለያዎን ይሰርዙ።",
-    "Staff accounts are removed by the super admin.": "የሰራተኛ መለያዎችን ዋና አስተዳዳሪው ያስወግዳል።"
+    "Staff accounts are removed by the super admin.": "የሰራተኛ መለያዎችን ዋና አስተዳዳሪው ያስወግዳል።",
+    "5PLUS wallet": "የ5PLUS ዋሌት",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "ሲደበቅ ደንበኞች የዋሌት ካርዱን ወይም መሙያን አያዩም፣ ከዋሌትም መክፈል አይችሉም፦ በደህንነቱ የተጠበቀ ክፍያ ወይም ለሱቅ በመክፈል ይከፍላሉ። በዋሌት ያለው ገንዘብ እዚያው ይቆያል።",
+    "Wallet is visible to customers": "ዋሌቱ ለደንበኞች ይታያል",
+    "Wallet is hidden from customers": "ዋሌቱ ከደንበኞች ተደብቋል",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "ከዋሌት መክፈል አይገኝም። ደህንነቱ የተጠበቀ ክፍያ ወይም ለሱቅ መክፈልን ይምረጡ።"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "አንድ ጋለሪ እስከ {0} ፎቶዎች ሊኖሩት ይችላል።",

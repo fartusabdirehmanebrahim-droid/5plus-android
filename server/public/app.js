@@ -554,6 +554,7 @@ function openService(v) {
   if (v === "marketing") S.mk = undefined;
   if (v === "lesson" && !S.lesson) S.lesson = { step: 0, show: !S.user?.lesson_pending, stars: 0, answers: {}, comment: "", err: "" };
   if (v === "myshop") { S.service = "suuq"; SUUQ.state.tab = "sell"; return SUUQ.open("suuq"); }
+  if (v === "wallet" && settings.walletOn === false) v = "hub"; // the super admin hid the wallet
   if (["suuq", "visa", "scholarship", "wallet", "affiliate"].includes(v)) return SUUQ.open(v);
   if (v === "hub") SUUQ.loadWallet().then(render);
   render();
@@ -594,7 +595,7 @@ function vHub() {
     <div id="hub-results" ${S.hubQ ? "" : "hidden"}>${hubResults()}</div>
     <div id="hub-main" ${S.hubQ ? "hidden" : ""}>
     ${S.user.lesson_pending ? `<button class="lesson-banner" data-svcgo="lesson">${MK_ICONS.learn}<span><b>Learn 5PLUS</b><small>A short lesson, then rate your marketer</small></span><span aria-hidden="true">›</span></button>` : ""}
-    ${walletHidden() ? `<div class="wallet-top is-hidden">
+    ${settings.walletOn === false ? "" : walletHidden() ? `<div class="wallet-top is-hidden">
         <button class="wt-open" data-svcgo="wallet"><span class="hm-ic">${SUUQ_ICONS.wallet}</span><b>Wallet</b></button>
         <button class="wt-topup" data-svcgo="wallet">+ Top up</button>
         <span class="wt-end"><button class="wt-toggle" data-wtoggle aria-expanded="false" aria-label="Show wallet">Show ▾</button></span></div>`

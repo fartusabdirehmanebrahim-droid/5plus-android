@@ -1634,7 +1634,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "আপনার ওয়ালেটে এখনও টাকা আছে। আগে পাঠিয়ে দিন, তারপর অ্যাকাউন্ট মুছুন।",
     "You still have earnings. Withdraw them first, then delete your account.": "আপনার আয় এখনও আছে। আগে তুলে নিন, তারপর অ্যাকাউন্ট মুছুন।",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "আপনার কিছু অর্ডার শেষ হয়নি। আগে শেষ বা বাতিল করুন, তারপর অ্যাকাউন্ট মুছুন।",
-    "Staff accounts are removed by the super admin.": "স্টাফ অ্যাকাউন্ট সুপার অ্যাডমিন মুছে দেন।"
+    "Staff accounts are removed by the super admin.": "স্টাফ অ্যাকাউন্ট সুপার অ্যাডমিন মুছে দেন।",
+    "5PLUS wallet": "5PLUS ওয়ালেট",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "লুকালে গ্রাহকরা ওয়ালেট কার্ড বা টপ আপ দেখেন না এবং ওয়ালেট থেকে পেমেন্ট করতে পারেন না: তারা নিরাপদ পেমেন্ট বা দোকানে পেমেন্ট দিয়ে দেন। ওয়ালেটে থাকা টাকা সেখানেই থাকে।",
+    "Wallet is visible to customers": "ওয়ালেট গ্রাহকদের কাছে দৃশ্যমান",
+    "Wallet is hidden from customers": "ওয়ালেট গ্রাহকদের থেকে লুকানো",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "ওয়ালেট থেকে পেমেন্ট উপলব্ধ নয়। নিরাপদ পেমেন্ট বা দোকানে পেমেন্ট বেছে নিন।"
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "একটি গ্যালারিতে {0}টি পর্যন্ত ছবি থাকতে পারে।",

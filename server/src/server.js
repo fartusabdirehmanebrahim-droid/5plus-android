@@ -122,7 +122,7 @@ function publicUser(u) {
 }
 function publicSettings(s) {
   // Customers never receive agent numbers or USSD templates; the server builds each USSD code.
-  return { delivery: deliveryOn(s), services: noDelivery(s, s.services).filter(x => x.visible).map(x => ({ id: x.id, name: x.name, sub: x.sub, art: x.art, ready: x.ready, photo: x.photo ? "/media/" + x.photo : null, videos: serviceVideos(x), whatsapp: x.whatsapp || "", phone: x.phone || "", tiktok: x.tiktok || "", gallery: galleryOut(x) })),
+  return { walletOn: s.wallet?.on !== false, delivery: deliveryOn(s), services: noDelivery(s, s.services).filter(x => x.visible).map(x => ({ id: x.id, name: x.name, sub: x.sub, art: x.art, ready: x.ready, photo: x.photo ? "/media/" + x.photo : null, videos: serviceVideos(x), whatsapp: x.whatsapp || "", phone: x.phone || "", tiktok: x.tiktok || "", gallery: galleryOut(x) })),
     premierPayTo: s.agentNums.premier || "", minUsd: MIN_USD_RECEIVE,
     safePay: { merchant: !!s.safePay.merchant, number: !!s.safePay.number }, earnFeePct: s.earnFeePct, shopCharge: s.shopCharge, marketing: { on: !!s.marketing?.on, amount: Number(s.marketing?.amount) || 0, cur: s.marketing?.cur || "USD" },
     // "Shop by category" on the home screen: the categories the super admin chose, with their photos.

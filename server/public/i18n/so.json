@@ -1633,7 +1633,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "Jeebkaagu weli lacag ayuu leeyahay. Marka hore dir, kadib tirtir akoonkaaga.",
     "You still have earnings. Withdraw them first, then delete your account.": "Weli dakhli ayaad leedahay. Marka hore la bax, kadib tirtir akoonkaaga.",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "Waxaad leedahay dalabyo aan dhammaan. Marka hore dhammee ama jooji, kadib tirtir akoonkaaga.",
-    "Staff accounts are removed by the super admin.": "Akoonnada shaqaalaha waxaa tirtira maamulaha sare."
+    "Staff accounts are removed by the super admin.": "Akoonnada shaqaalaha waxaa tirtira maamulaha sare.",
+    "5PLUS wallet": "Jeebka 5PLUS",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Marka la qariyo, macaamiishu ma arkaan kaarka jeebka ama Ku shubo, mana ka bixin karaan jeebka: waxay ku bixiyaan Lacag-bixin ammaan ah ama Ku bixi dukaanka. Lacagta horey jeebka ugu jirtay halkeeda ayay joogaysaa.",
+    "Wallet is visible to customers": "Jeebka waa u muuqdaa macaamiisha",
+    "Wallet is hidden from customers": "Jeebka waa ka qarsoon yahay macaamiisha",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Ka bixinta jeebka lama heli karo. Dooro Lacag-bixin ammaan ah ama Ku bixi dukaanka."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Bandhig sawir wuxuu yeelan karaa ilaa {0} sawir.",

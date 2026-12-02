@@ -186,6 +186,11 @@ module.exports = function market(ctx) {
   });
   // The Pay to shop charge, taken from the merchant's wallet when each Pay to shop order is finished: one rule per
   // merchant country ("*" = every other country), each a percent of the price or a flat amount per order.
+  route("PUT", "/api/super/wallet-visible", async (req, res) => {
+    await needRole(req, "super"); const b = await readJson(req);
+    const ns = await saveSettings({ wallet: { on: b.on !== false } }); broadcast("settings", publicSettings(ns));
+    send(res, 200, { on: ns.wallet.on !== false });
+  });
   route("PUT", "/api/super/shop-charge", async (req, res) => {
     await needRole(req, "super");
     const b = await readJson(req, 64 * 1024), seen = new Set();
@@ -793,6 +798,9 @@ module.exports = function market(ctx) {
   //         The money is already with the seller; the affiliate earning is taken from the seller's wallet when it completes.
   // Codes: merchant numbers use *223* (SLSH) / *883* (USD); normal numbers use *220* (SLSH) / *880* (USD).
   const PAY_METHODS = ["wallet", "safe", "shop"];
+  // The super admin can hide the 5PLUS wallet; then nobody can pay from it.
+  const walletOff = async () => (await getSettings()).wallet?.on === false;
+  const WALLET_OFF = "Paying from the wallet is not available. Choose Safe payment or Pay to shop.";
   const digits = v => String(v || "").replace(/\D/g, "");
   function shopPayNums(profile) {
     let pf = {}; try { pf = typeof profile === "string" ? JSON.parse(profile || "{}") : profile || {}; } catch {}
@@ -997,6 +1005,7 @@ module.exports = function market(ctx) {
     // Nobody shared it with them: the buyer earns the affiliate earning themselves.
     if (!aff) { const me = await earner(u.ref_code); if (me && me.id === u.id && me.id !== p.owner_id) aff = me.id; }
     const method = PAY_METHODS.includes(b.method) ? b.method : "wallet";
+    if (method === "wallet" && p.mode === "buy" && !ask && await walletOff()) fail(WALLET_OFF);
     const commission = p.mode === "buy" && aff && !ask ? COMMISSION(p, qty) : 0;
     let discount = 0, charge = 0;
     if (p.mode === "buy" && !ask && method === "shop") {
@@ -1049,6 +1058,7 @@ module.exports = function market(ctx) {
     if (!items.length) fail("Choose at least one product.");
     if (items.length > 20) fail("Choose up to 20 products at a time.");
     const method = b.method === "safe" ? "safe" : "wallet", lines = [];
+    if (method === "wallet" && await walletOff()) fail(WALLET_OFF);
     for (const it of items) {
       const p = await db.get(`${PROD_SELECT} WHERE p.id = ? AND ${LIVE_T}`, String(it.product_id), now());
       if (!p) fail("One of the products is not available any more.", 404);
@@ -1257,6 +1267,7 @@ module.exports = function market(ctx) {
           return;
         }
         if (action === "pay" && !seller && o.status === "quoted") {
+          if (await walletOff()) fail(WALLET_OFF);
           if (await balance(u.id, o.cur) < o.total) fail(`Your wallet doesn't have enough ${o.cur}. Top up your wallet first.`);
           await ledger(u.id, o.cur, -o.total, "order_payment", o.ref, `${o.product_name} × ${o.qty}`);
           return await set("paid");

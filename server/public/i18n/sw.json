@@ -1634,7 +1634,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "Pochi yako bado ina pesa. Itume kwanza, kisha futa akaunti yako.",
     "You still have earnings. Withdraw them first, then delete your account.": "Bado una mapato. Yatoe kwanza, kisha futa akaunti yako.",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "Una oda ambazo hazijakamilika. Zimalize au zighairi kwanza, kisha futa akaunti yako.",
-    "Staff accounts are removed by the super admin.": "Akaunti za wafanyakazi huondolewa na msimamizi mkuu."
+    "Staff accounts are removed by the super admin.": "Akaunti za wafanyakazi huondolewa na msimamizi mkuu.",
+    "5PLUS wallet": "Pochi ya 5PLUS",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Ikifichwa, wateja hawaoni kadi ya pochi wala Ongeza salio, na hawawezi kulipa kutoka pochi: wanalipa kwa Malipo salama au Lipa duka. Pesa iliyo tayari kwenye pochi inabaki.",
+    "Wallet is visible to customers": "Pochi inaonekana kwa wateja",
+    "Wallet is hidden from customers": "Pochi imefichwa kwa wateja",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Kulipa kutoka pochi hakupatikani. Chagua Malipo salama au Lipa duka."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Albamu inaweza kuwa na picha hadi {0}.",

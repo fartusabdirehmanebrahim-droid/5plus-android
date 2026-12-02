@@ -1634,7 +1634,12 @@
     "Your wallet still has money. Send it out first, then delete your account.": "Votre portefeuille contient encore de l’argent. Envoyez-le d’abord, puis supprimez votre compte.",
     "You still have earnings. Withdraw them first, then delete your account.": "Vous avez encore des gains. Retirez-les d’abord, puis supprimez votre compte.",
     "You have orders that are not finished. Finish or cancel them first, then delete your account.": "Vous avez des commandes non terminées. Terminez-les ou annulez-les d’abord, puis supprimez votre compte.",
-    "Staff accounts are removed by the super admin.": "Les comptes du personnel sont supprimés par le super admin."
+    "Staff accounts are removed by the super admin.": "Les comptes du personnel sont supprimés par le super admin.",
+    "5PLUS wallet": "Portefeuille 5PLUS",
+    "When hidden, customers don't see the wallet card or Top up, and can't pay from the wallet: they pay with Safe payment or Pay to shop. Money already in wallets stays there.": "Masqué, les clients ne voient ni la carte du portefeuille ni Recharger, et ne peuvent pas payer avec le portefeuille : ils paient par Paiement sécurisé ou Payer la boutique. L’argent déjà dans les portefeuilles y reste.",
+    "Wallet is visible to customers": "Le portefeuille est visible pour les clients",
+    "Wallet is hidden from customers": "Le portefeuille est masqué pour les clients",
+    "Paying from the wallet is not available. Choose Safe payment or Pay to shop.": "Le paiement par portefeuille n’est pas disponible. Choisissez Paiement sécurisé ou Payer la boutique."
   },
   "patterns": {
     "A gallery can have up to {0} photos.": "Une galerie peut contenir jusqu’à {0} photos.",
